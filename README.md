@@ -2,7 +2,7 @@
 
 一个按真实尺寸设计二维户型、摆放家具并试验搬运路线的网站。全部计算和方案保存都在浏览器内完成，无需登录或配置后端。
 
-[网站入口](https://hellolihua.github.io/House_Manage/)（首次部署成功后可用） · [问题反馈](https://github.com/HelloLiHua/House_Manage/issues) · [MIT 许可](LICENSE)
+[下载最新版 ZIP](https://github.com/HelloLiHua/House_Manage/archive/refs/heads/main.zip) · [本地运行](#下载后在本地运行) · [问题反馈](https://github.com/HelloLiHua/House_Manage/issues) · [MIT 许可](LICENSE)
 
 ![Roomly 平面布局：窗户、推拉门与朝向指示盘](docs/images/roomly-preview.png)
 
@@ -10,16 +10,22 @@
 
 Roomly is a browser-based 2D floor planner with dimensioned furniture, sliding doors, and interactive furniture-moving collision checks. The current interface is in Simplified Chinese. Plans stay in your browser and can be exported as JSON or SVG.
 
-## 启动
+## 下载后在本地运行
 
-环境：Node.js 22.12+（或 24 LTS）与 npm。
+1. 安装 [Node.js 24 LTS](https://nodejs.org/)，安装包已包含 npm。
+2. 点击上方「下载最新版 ZIP」并解压，在含有 `package.json` 的 `House_Manage-main` 文件夹打开终端。Windows 用户可以在资源管理器地址栏输入 `cmd` 并按回车。
+3. 首次使用时运行下面两条命令。第一条需要联网安装依赖，第二条启动本机应用。
 
 ```sh
 npm ci
-npm run dev -- --host 127.0.0.1 --port 5173
+npm start
 ```
 
-打开 http://127.0.0.1:5173 。开发预览期间保持终端运行。
+打开 [本地应用](http://127.0.0.1:5173)。使用期间保持终端开启，按 `Ctrl+C` 停止。下次在同一文件夹运行 `npm start` 即可。
+
+方案保存在当前浏览器中。每次使用同一个浏览器和本地地址，就能继续上次的方案。以前导出的 JSON 可直接导入，更换电脑或浏览器前也可以用 JSON 备份。
+
+## 本地开发与检查
 
 ```sh
 npm run build     # 检查类型并生成 dist 静态网站
@@ -147,16 +153,6 @@ JSON 是本应用的可编辑源文件（version: 1），保存房间、墙体�
 
 主要模块：src/model.ts（数据与校验）、src/geometry.ts（碰撞和墙体）、src/Canvas.tsx（画布）、src/App.tsx（界面与操作）、src/usePlan.ts（编辑历史）。
 
-
-## 部署到 GitHub Pages
-
-首次手动上传，请按照 [GitHub 上传与网站发布说明](docs/GITHUB_UPLOAD.md) 操作。
-
-仓库包含自动检查和部署流程 `.github/workflows/pages.yml`。在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**，向 `main` 推送代码后会自动执行代码检查、几何测试、浏览器测试、构建和部署。
-
-项目站点使用 `https://<用户名>.github.io/<仓库名>/`。流程按仓库名自动设置静态资源基础路径，避免子目录部署后出现白屏。网站是纯静态应用，不需要服务器、数据库或 API 密钥。
-
-网站的本地保存与浏览器及域名绑定；本地开发地址和公开网站不会共享已保存方案。可从原地址导出 JSON，再到公开网站导入。
 
 ## 参与和许可
 

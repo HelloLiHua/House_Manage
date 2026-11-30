@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Roomly 空间预想：二维户型设计、家具布置与搬运路线碰撞检测",
   "license": "MIT",
-  "homepage": "https://hellolihua.github.io/House_Manage/",
+  "homepage": "https://github.com/HelloLiHua/House_Manage#readme",
   "repository": {
     "type": "git",
     "url": "https://github.com/HelloLiHua/House_Manage.git"
@@ -17,6 +17,7 @@
   },
   "type": "module",
   "scripts": {
+    "start": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
