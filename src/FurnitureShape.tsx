@@ -1,16 +1,22 @@
+import type { CSSProperties } from 'react'
 import type { Furniture, Template } from './model'
 
-export function FurnitureShape({ item, stroke = '#7d8275' }: { item: Furniture | Template; stroke?: string }) {
-  const { width: w, depth: d, kind, color } = item
+export function FurnitureShape({ item, stroke }: { item: Furniture | Template; stroke?: string }) {
+  return <g className="furniture-shape" data-object-color={item.color} style={{ '--source-color': item.color } as CSSProperties}><FurnitureGeometry item={item} stroke={stroke} /></g>
+}
+
+function FurnitureGeometry({ item, stroke = 'var(--object-line)' }: { item: Furniture | Template; stroke?: string }) {
+  const { width: w, depth: d, kind } = item
+  const color = 'var(--object-fill)'
   const style = { fill: color, stroke, strokeWidth: 1.5 }
   const line = { fill: 'none', stroke, strokeWidth: 1.3 }
   const inset = Math.min(10, w / 10, d / 8)
-  if (kind === 'plant') return <g><circle r={Math.min(w, d) / 2} fill="#dce3d2" stroke="#b3c0a5" />{[0, 60, 120, 180, 240, 300].map(a => <ellipse key={a} cx={0} cy={-d * .18} rx={w * .14} ry={d * .27} transform={`rotate(${a})`} fill={color} stroke="#6c8b65" strokeWidth={1} />)}<circle r={w * .09} fill="#6c8b65" /></g>
+  if (kind === 'plant') return <g><circle r={Math.min(w, d) / 2} fill="var(--plant-pot)" stroke={stroke} />{[0, 60, 120, 180, 240, 300].map(a => <ellipse key={a} cx={0} cy={-d * .18} rx={w * .14} ry={d * .27} transform={`rotate(${a})`} fill={color} stroke={stroke} strokeWidth={1} />)}<circle r={w * .09} fill="var(--object-line)" /></g>
   if (kind === 'bed') return <g>
     <rect x={-w / 2} y={-d / 2} width={w} height={d} rx={4} {...style} />
-    <rect x={-w / 2 + 5} y={-d / 2 + 8} width={w - 10} height={d - 13} rx={5} fill="#faf8f3" stroke={stroke} strokeWidth={1} />
-    <rect x={-w / 2 + 10} y={-d / 2 + 14} width={w / 2 - 17} height={d * .19} rx={6} fill="#eee9df" stroke={stroke} strokeWidth={1} />
-    <rect x={7} y={-d / 2 + 14} width={w / 2 - 17} height={d * .19} rx={6} fill="#eee9df" stroke={stroke} strokeWidth={1} />
+    <rect x={-w / 2 + 5} y={-d / 2 + 8} width={w - 10} height={d - 13} rx={5} fill="var(--linen)" stroke={stroke} strokeWidth={1} />
+    <rect x={-w / 2 + 10} y={-d / 2 + 14} width={w / 2 - 17} height={d * .19} rx={6} fill="var(--pillow)" stroke={stroke} strokeWidth={1} />
+    <rect x={7} y={-d / 2 + 14} width={w / 2 - 17} height={d * .19} rx={6} fill="var(--pillow)" stroke={stroke} strokeWidth={1} />
     <rect x={-w / 2 + 5} y={-d * .15} width={w - 10} height={d * .62} rx={3} fill={color} stroke={stroke} strokeWidth={1} />
     <path d={`M ${-w / 2 + 6} ${-d * .05} H ${w / 2 - 6}`} {...line} />
   </g>

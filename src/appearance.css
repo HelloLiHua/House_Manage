@@ -1,0 +1,67 @@
+/* Shared application styling. Theme palettes live in theme.ts. */
+body{background:var(--surface-subtle)}
+button:hover:not(:disabled){filter:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input::placeholder{color:var(--muted)}
+::selection{background:var(--accent-soft);color:var(--text)}
+.app-header{gap:24px}.brand>span:nth-child(2){font-size:25px;letter-spacing:-1px}.brand-mark{border-radius:var(--radius);background:var(--accent-soft);color:var(--accent)}
+.brand em{letter-spacing:1px;color:var(--muted)}.header-actions{gap:10px}
+.primary-button,.secondary-button,.icon-button,.subtle-button,.mode-switch,.mode-switch button,.search-field,.category-tabs button,.furniture-preview,.custom-button,.selected-preview,.move-card,.simulation-card,.info-box,.number-field>div,.text-field input,.door-segmented,.door-segmented button,.door-presets button,.door-style-field select,.new-plan-option,.orientation-preview,.orientation-presets button,.orientation-adjust button{border-radius:var(--radius)}
+.primary-button{color:var(--on-accent);border-color:var(--accent)}
+.secondary-button:hover,.subtle-button:hover{background:var(--surface-subtle);border-color:var(--border-strong)}
+.mode-switch{border:1px solid var(--border);padding:2px}.mode-switch button.selected{color:var(--accent);background:var(--surface);box-shadow:none;font-weight:600}
+.floating-tools,.compass-widget,.zoom-controls,.rotate-controls{border-radius:calc(var(--radius) + 2px);box-shadow:0 3px 12px var(--shadow)}
+.floating-tools button{border-radius:var(--radius)}
+.floating-tools button.active{color:var(--accent);background:var(--accent-soft)}
+.on .mini-check{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.canvas-toggles button.on,.orientation-toggle[aria-checked=true]{color:var(--accent)}
+.orientation-toggle[aria-checked=true] .orientation-switch-track{background:var(--accent)}
+.orientation-switch-track i{background:var(--on-accent)}
+.panel-tabs button{font-weight:500}.panel-tabs button.active{color:var(--accent)}
+.library-content{padding-top:18px}.panel-intro h2{font-size:13px;letter-spacing:0}.panel-intro p{font-size:11px;line-height:1.6;white-space:normal}
+.search-field{margin-top:16px;height:36px}.search-field input{font-size:12px}.category-tabs{margin-bottom:18px}.section-label{font-size:11px}
+.furniture-grid{grid-template-columns:1fr;gap:5px}
+.furniture-card{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:11px;row-gap:3px;padding:8px 7px;border:1px solid transparent;border-radius:var(--radius)}
+.furniture-card:hover:not(:disabled){background:var(--surface-subtle);border-color:var(--border)}
+.furniture-preview{grid-row:1/3;width:52px;height:48px;background:var(--surface-subtle);border:1px solid var(--border)}
+.furniture-preview>svg{height:38px;width:43px}
+.furniture-card strong{font-size:12px;margin:0;align-self:end;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.furniture-card>span{font-size:10px;letter-spacing:0;align-self:start;line-height:1.6}
+.add-indicator{right:1px;bottom:1px;width:17px;height:17px;border:1px solid var(--border);border-radius:3px;color:var(--accent);background:var(--surface)}
+.furniture-card:focus-visible .add-indicator{opacity:1}
+.library-note{font-size:10px;margin-top:15px}.library-footer .custom-button{border-style:solid;background:var(--surface);margin-bottom:14px}
+.custom-button>span{background:var(--accent-soft);color:var(--accent);border-radius:var(--radius)}
+.custom-button strong{color:var(--text);font-size:12px}.custom-button small{font-size:10px}
+.selected-object .eyebrow{display:none}.selected-object h3{margin-top:0}.selected-object{border-color:var(--border)}.selected-preview{background:var(--surface-subtle);border-color:var(--border)}
+.number-field,.text-field,.color-row{font-size:11px}.number-field input,.text-field input{font-size:12px}
+.number-field>div:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.number-field input:focus-visible{outline:0}.number-field.invalid>div{border-color:var(--danger)}
+.property-section h4{font-size:12px;color:var(--text)}.muted,.field-note,.placement-status strong{font-size:11px}
+.move-card{background:var(--surface-subtle);border-color:var(--border);padding:14px}.move-card-icon{display:none}.move-card h3{color:var(--text)}
+.move-card>p,.simple-selected p,.info-box{font-size:11px}.move-card-footnote{font-size:9px}.placement-status small{font-size:10px}
+.door-passage{background:var(--success-soft);border-color:var(--border);color:var(--success)}.door-passage strong{color:var(--success)}
+.window-top-height{background:var(--surface-subtle);color:var(--window)}
+.status-bar{font-size:10px}.property-footer{font-size:9px}.canvas-label,.canvas-hint{font-size:10px}
+.room-floor{fill:color-mix(in srgb,var(--room-color) var(--room-color-weight),var(--floor))}
+.furniture-shape{--object-fill:color-mix(in srgb,var(--source-color) var(--object-color-weight),var(--object-base))}
+.room-name{letter-spacing:1px}.room-area{letter-spacing:0}
+.floor-canvas .dimension text{letter-spacing:0}
+.modal{background:var(--surface);border-radius:calc(var(--radius) + 6px)}
+.modal.theme-modal{width:620px}.modal-description{font-size:12px}.modal-symbol{background:var(--accent-soft);color:var(--accent);border-radius:var(--radius)}
+.theme-modal .modal-description{margin-right:10px}
+.help-steps h3{color:var(--text)}.help-steps p{color:var(--muted)}
+::-webkit-scrollbar-thumb{background:var(--border-strong)}
+[data-theme=paper] .furniture-grid{grid-template-columns:1fr 1fr;gap:16px 10px}
+[data-theme=paper] .furniture-card{display:flex;padding:0;border:0;background:transparent}
+[data-theme=paper] .furniture-preview{width:100%;height:85px}
+[data-theme=paper] .furniture-preview>svg{width:72px;height:64px}
+[data-theme=paper] .furniture-card strong{align-self:flex-start;margin:7px 0 2px;font-size:11px}
+[data-theme=paper] .furniture-card>span{align-self:flex-start;font-size:9px}
+[data-theme=paper] .room-name{letter-spacing:3px}
+[data-theme=minimal] .app-header{border-bottom-color:var(--surface)}
+[data-theme=minimal] .floating-tools{box-shadow:0 5px 20px var(--shadow)}
+@media(max-width:1200px){.app-header{gap:14px}.brand em{display:none}.furniture-card{column-gap:8px;padding:7px 3px}.furniture-card>span{font-size:9px}.custom-button strong{font-size:11px}.custom-button small{font-size:9px}.property-footer{font-size:8px}}
+@media(max-width:980px){.header-actions{gap:8px}.furniture-card{grid-template-columns:42px minmax(0,1fr);column-gap:7px}.furniture-preview{width:42px;height:44px}.furniture-preview>svg{width:35px;height:35px}.furniture-card strong{font-size:11px}.furniture-card>span{font-size:8px}.custom-button strong{font-size:10px}.custom-button small{font-size:8px}[data-theme=paper] .furniture-card>span{font-size:8px}}
+@media(max-width:760px){.header-actions{gap:4px}.app-header{gap:8px}.brand{gap:6px}.brand>span:nth-child(2){font-size:23px}.theme-button{min-width:34px}.theme-modal .modal-description{font-size:11px}.property-footer{font-size:7px}.status-bar{font-size:8px}.canvas-hint{font-size:8px}.canvas-label{font-size:9px}.number-field input{font-size:11px}.custom-button strong{font-size:11px}.custom-button small{font-size:9px}}
+@media(max-width:500px){.brand-mark{display:none}.theme-modal{max-height:calc(100dvh - 32px)}.theme-options{gap:12px}.properties-panel .muted{font-size:9px}.properties-panel .field-note{font-size:9px}.properties-panel .number-field{font-size:10px}.properties-panel .move-card h3{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
